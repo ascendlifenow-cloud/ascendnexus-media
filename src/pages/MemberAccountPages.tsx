@@ -3,7 +3,8 @@ import { memberReturnPath } from "../utils/memberReturnPath";
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { CheckCircle2, CircleAlert, LoaderCircle } from "lucide-react";
-import { RouteMetadata } from "../components/RouteMetadata";
+import { SEOHead } from "../components/SEOHead";
+import { StructuredDataHead } from "../components/StructuredDataHead";
 import { Button } from "../components/ui/Button";
 import { LinkButton } from "../components/ui/LinkButton";
 import { authenticationShellService } from "../services/auth/AuthenticationShellService";
@@ -16,6 +17,8 @@ const fieldHintClass = "ml-2 rounded-full border border-white/10 bg-white/8 px-2
 function AuthShell({ title, eyebrow, children }: { title: string; eyebrow: string; children: ReactNode }) {
   return (
     <main className="bg-night px-4 py-28 text-white sm:px-6 lg:px-8">
+      <SEOHead metadata={{ title, description: "Manage your Ascend Nexus Media member account securely.", noIndex: true }} />
+      <StructuredDataHead />
       <section className="mx-auto max-w-2xl rounded-md border border-white/10 bg-white/6 p-6 sm:p-8">
         <p className="text-sm font-bold uppercase tracking-[0.22em] text-cyanGlow">{eyebrow}</p>
         <h1 className="mt-4 text-4xl font-semibold">{title}</h1>
@@ -58,7 +61,6 @@ export function PublicMemberLoginPage() {
   };
   return (
     <>
-      <RouteMetadata route="login" />
       <AuthShell eyebrow="Member sign in" title="Sign in to Ascend Nexus Media">
         <Status
           message={verified ? "Your email is verified. You can now sign in." : registered ? "Your account has been created. Please verify your email before signing in." : undefined}
@@ -127,7 +129,6 @@ export function PublicRegistrationReadinessPage() {
   };
   return (
     <>
-      <RouteMetadata route="register" />
       <AuthShell eyebrow="Member registration" title="Create your member account">
         <form className="space-y-5" onSubmit={submit}>
           <label className={labelClass}>Display name <span className={fieldHintClass}>Required</span><input className={inputClass} name="displayName" autoComplete="name" required disabled={submitting} /></label>
@@ -250,7 +251,8 @@ export function AccountPage({ section = "overview" }: { section?: "overview" | "
   const member = session?.member;
   return (
     <>
-      <RouteMetadata route="login" />
+      <SEOHead metadata={{ title: "Member account", noIndex: true }} />
+      <StructuredDataHead />
       <main className="bg-night px-4 py-28 text-white sm:px-6 lg:px-8">
         <section className="mx-auto max-w-5xl">
           <div className="mb-6 flex flex-wrap gap-3">

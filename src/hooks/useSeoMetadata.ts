@@ -2,7 +2,7 @@ import { useEffect, useMemo } from "react";
 import type { SeoMetadata } from "../models/seo";
 import { buildDefaultSeoMetadata } from "../utils/seoMetadata";
 import { siteSeoDefaults } from "../utils/siteSeoDefaults";
-import { upsertLinkTag, upsertMetaTag } from "../utils/headTags";
+import { removeHeadElement, upsertLinkTag, upsertMetaTag } from "../utils/headTags";
 
 const resolveCanonicalUrl = (canonicalPath: string | undefined): string | undefined => {
   if (!canonicalPath) return undefined;
@@ -26,11 +26,15 @@ export function useSeoMetadata(metadata: Partial<SeoMetadata> | undefined): SeoM
 
     if (finalMetadata.keywords?.length) {
       upsertMetaTag('meta[name="keywords"]', { name: "keywords", content: finalMetadata.keywords.join(", ") });
+    } else {
+      removeHeadElement('meta[name="keywords"]');
     }
 
     const canonicalUrl = resolveCanonicalUrl(finalMetadata.canonicalPath);
     if (canonicalUrl) {
       upsertLinkTag('link[rel="canonical"]', { rel: "canonical", href: canonicalUrl });
+    } else {
+      removeHeadElement('link[rel="canonical"]');
     }
   }, [finalMetadata]);
 

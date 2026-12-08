@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test:member-account-metadata": "node --import tsx scripts/member-account-metadata-test.ts",
     "test:member-client-session": "node --import tsx scripts/member-client-session-test.ts",
     "test:route-loading": "node --import tsx scripts/route-loading-test.ts",
     "test:router-migration": "node --import tsx scripts/router-migration-test.ts",

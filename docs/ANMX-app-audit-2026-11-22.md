@@ -244,3 +244,27 @@ not signed-in browser, audio decoding or cross-tab browser acceptance.
 Next acceptance gate remains the P0 listening matrix above, followed by the P1
 account/admin workflows. Payments remain paused. No member, media, publication,
 account permission or billing records were changed in this pass.
+
+## December 8 Account Metadata Follow-Up
+
+Confirmed the member login's public metadata request could override its local
+fallback with the API's generic Page Not Found response (including the existing
+staging smoke-test site name). Account entry pages now own local static metadata
+and do not request public CMS metadata: login, registration, verification,
+recovery, reset, logout and the legacy account page. The smoke-test site setting
+itself was not changed; public editorial configuration remains a separate review.
+
+All seven account pages set noindex,nofollow and clear prior public structured
+data. Titles/descriptions are static interface text, not member data or query
+parameters. No canonical URL is generated for these account pages. The shared
+SEO hook now removes stale canonical and keyword elements when a destination
+does not supply them, while restoring them on later public content navigation.
+This does not add backend cache controls or certify crawler isolation elsewhere.
+
+The new member-account-metadata test renders actual transpiled account components
+with isolated hooks and exercises the actual SEO hook across public/account/public
+transitions. It checks single metadata ownership, noindex, synthetic query-token
+exclusion, structured-data clearing, title and canonical/keyword lifecycle.
+Build, public QA, route loading, router matching, client-session and streaming-queue
+checks pass. Signed-in playback, seek, tier limits, revocation and browser logout
+acceptance remain open. Payments remain paused; no account or content data changed.
