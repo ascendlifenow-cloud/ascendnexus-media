@@ -16,6 +16,7 @@ const request = async <T>(path: string, init: RequestInit = {}): Promise<T> => {
   const response = await fetch(`${apiBase()}${path}`, {
     credentials: "include",
     ...init,
+    signal: init.signal ?? AbortSignal.timeout(15_000),
     headers: {
       "Content-Type": "application/json",
       "X-Auth-Scope": "member",

@@ -43,7 +43,9 @@ export class AuthenticationShellService {
 
   announceAuthChange() {
     window.dispatchEvent(new CustomEvent(authShellChangedEvent));
-    window.localStorage.setItem(authShellChangedEvent, String(Date.now()));
+    try {
+      window.localStorage.setItem(authShellChangedEvent, `${Date.now()}-${Math.random()}`);
+    } catch { /* Same-tab cleanup must work even when browser storage is blocked. */ }
   }
 }
 

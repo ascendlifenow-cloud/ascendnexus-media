@@ -213,5 +213,34 @@ utility directly; Media Review also imports its admin dependencies directly to
 remove Rollup's cross-chunk circular-export warning. The corrected production
 build renders Admin sign in and navigates to password recovery in an isolated
 local browser. The loading regression guards the SEO initialization boundary.
-This correction still requires deployed-browser confirmation; native signed-in
-acceptance and audible playback remain open.
+The correction was subsequently confirmed at staging revision f266872: Admin sign
+in and password-recovery navigation rendered in the isolated browser. Native
+signed-in acceptance and audible playback remain open.
+
+## December 8 Member Request and Sign-Out Resilience
+
+Code inspection confirmed member authentication/account requests had no timeout.
+They now use a fresh 15-second AbortSignal deadline per request, retaining cookie
+credentials, member scope headers, existing endpoints and HTTP error status. This
+bounds stalled login/session/account requests; it does not improve server latency
+or prove that login completes successfully within 15 seconds.
+
+The auth-change notification now tolerates disabled/quota-limited browser storage.
+Its same-tab event still runs, and storage exceptions no longer interrupt the
+caller's remaining navigation/cleanup. Cross-tab values include a random suffix so
+two changes within one millisecond can both trigger storage notifications. No
+identity, credentials, tier or protected URL is broadcast. Cross-tab notification
+cannot be guaranteed when storage is unavailable; server authorization remains
+authoritative. This does not certify immediate playback teardown at logout-click
+time or backend revocation during a failed request.
+
+The new member-client-session test exercises actual transpiled services with
+isolated fetch/storage mocks: success, preserved cookie/scope settings, 401 status,
+fresh timeout signals, abort rejection, storage exceptions and distinct same-time
+notifications. Queue, playlist, download, publication freshness and router
+regressions pass, as do the production build and public structural QA. This is
+not signed-in browser, audio decoding or cross-tab browser acceptance.
+
+Next acceptance gate remains the P0 listening matrix above, followed by the P1
+account/admin workflows. Payments remain paused. No member, media, publication,
+account permission or billing records were changed in this pass.
